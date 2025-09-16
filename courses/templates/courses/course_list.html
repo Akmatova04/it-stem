@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+
+{% block title %}Бардык курстар - ОшМУ IT Академия{% endblock %}
+
+{% block content %}
+    <h1 class="mb-4">Биздин курстар</h1>
+    <div class="row">
+        {% for course in courses %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if course.image %}
+                        <!-- УШУЛ ЖЕР ӨЗГӨРДҮ: object-fit: contain жана фон кошулду -->
+                        <img src="{{ course.image.url }}" class="card-img-top" alt="{{ course.title }}" style="height: 200px; object-fit: contain; background-color: #f8f9fa; padding: 10px;">
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ course.title }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ course.instructor.full_name }}</h6>
+                        <p class="card-text">{{ course.description|truncatewords:15 }}</p>
+                        <a href="{% url 'course_detail' course.pk %}" class="btn btn-primary">Толук маалымат</a>
+                    </div>
+                    <div class="card-footer text-muted">
+                        Баасы: {{ course.price }} сом
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>Азырынча курстар жок.</p>
+        {% endfor %}
+    </div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Башкы бет - ОшМУ IT Академия{% endblock %}
+
+{% block content %}
+    <!-- 1. "Hero" Блогу -->
+    <div class="p-5 mb-4 bg-light rounded-3">
+        <div class="container-fluid py-5">
+            <h1 class="display-5 fw-bold">Келечегиңдин кодун биз менен жаз!</h1>
+            <p class="col-md-8 fs-4">ОшМУнун IT Академиясында эң талап кылынган кесиптерди үйрөнүп, ийгиликтүү карьера башта.</p>
+            <a href="{% url 'course_list' %}" class="btn btn-primary btn-lg" type="button">Бардык курстарды көрүү</a>
+        </div>
+    </div>
+
+    <!-- 2. Өзгөчөлөнгөн курстар Блогу -->
+    <div class="row align-items-md-stretch">
+        <h2 class="pb-2 border-bottom">Активдүү курстар</h2>
+        {% for course in courses %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100">
+                    {% if course.image %}
+                        <!-- УШУЛ ЖЕР ДА ӨЗГӨРДҮ: object-fit: contain жана фон кошулду -->
+                        <img src="{{ course.image.url }}" class="card-img-top" alt="{{ course.title }}" style="height: 200px; object-fit: contain; background-color: #f8f9fa; padding: 10px;">
+                    {% endif %}
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">{{ course.title }}</h5>
+                        <h6 class="card-subtitle mb-2 text-muted">{{ course.instructor.full_name }}</h6>
+                        <p class="card-text">{{ course.description|truncatewords:15 }}</p>
+                        <a href="{% url 'course_detail' course.pk %}" class="btn btn-outline-primary mt-auto">Толук маалымат</a>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col">
+                <p>Азырынча активдүү курстар жок.</p>
+            </div>
+        {% endfor %}
+    </div>
+
+    <!-- 3. Бүтүрүүчүлөрдүн пикирлери Блогу -->
+    <div class="row mt-5">
+        <h2 class="pb-2 border-bottom">Биздин бүтүрүүчүлөр эмне дейт?</h2>
+        {% for testimonial in testimonials %}
+            <div class="col-lg-4">
+                <div class="card my-2">
+                    <div class="card-body">
+                        <blockquote class="blockquote mb-0">
+                          <p>"{{ testimonial.review_text }}"</p>
+                          <footer class="blockquote-footer">{{ testimonial.student_name }} <cite title="Source Title">({{ testimonial.course.title }})</cite></footer>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <div class="col">
+                <p>Азырынча пикирлер жок.</p>
+            </div>
+        {% endfor %}
+    </div>
+{% endblock %}
